@@ -1,1 +1,1 @@
-COMPONENT_SRCDIRS := source source/driver
+COMPONENT_SRCDIRS := $$(find src/* -type d)
