@@ -3,16 +3,8 @@
 
 // OLED Monitor Module SSD-1306 128x64 pixels
 
-/*
-** monman config format
-** +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
-** |   mux ratio (15-63)   |   seg remap (0 or 1)  |   com remap (0 or 1)  |   bus timeout (Tick)  |
-** +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
-** size = 4 * sizeof(uint8_t);
-*/
-
 #include "types.h"
-#include "i2cman.h"
+#include "bus/i2c.h"
 #include <stdlib.h>
 #include <string.h>
 
