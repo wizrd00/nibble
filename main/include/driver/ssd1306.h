@@ -1,10 +1,6 @@
 #ifndef NIBBLE_SSD1306_H
 #define NIBBLE_SSD1306_H
 
-// OLED Monitor Module SSD-1306 128x64 pixels
-
-#include "types.h"
-#include "bus/i2c.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -66,26 +62,29 @@
 #define PAGE_COUNT(start, end) (end - start + 1)
 #define PAGE_LENGTH(start, end) (end - start + 1)
 
-#define CHECK_BUS_STAT(val, ...)\
-	do {if (val != NIBBLE_SUCCESS) {ESP_LOGE(LOGTAG, __VA_ARGS__); ESP_LOGE(LOGTAG, "status code of failure = %d", val); return _stat = MONITOR_BUS_FAILURE;}} while (0)
+struct ssd1306_handle_t {
+	int (*i2c_init)(void),
+	int (*i2c_deinit)(void),
+	int (*i2c_write)(void),
+	int (*i2c_read)(void)
+};
 
-#define CHECK_BUS_STAT_FREE(val, ptr, ...)\
-	do {if (val != NIBBLE_SUCCESS) {ESP_LOGE(LOGTAG, __VA_ARGS__); ESP_LOGE(LOGTAG, "status code of failure = %d", val); free((void *) ptr); ptr = NULL; return _stat = MONITOR_BUS_FAILURE;}} while (0)
+int ssd1306_driver_init(struct ssd1306_handle_t *);
 
-monitor_status_t monitor_driver_setup(i2cman_conf_t *i2cman_conf);
+int ssd1306_driver_setup(void);
 
-monitor_status_t monitor_driver_setdown(void);
+int ssd1306_driver_setdown(void);
 
-monitor_status_t monitor_driver_config(uint8_t *conf);
+int ssd1306_driver_config(uint8_t *);
 
-monitor_status_t monitor_driver_display_on(void);
+int ssd1306_driver_display_on(void);
 
-monitor_status_t monitor_driver_display_off(void);
+int ssd1306_driver_display_off(void);
 
-monitor_status_t monitor_driver_sleep(void);
+int ssd1306_driver_sleep(void);
 
-monitor_status_t monitor_driver_set_contrast(uint8_t value);
+int ssd1306_driver_set_contrast(uint8_t);
 
-monitor_status_t monitor_driver_display(uint8_t **matrix, int start_col, int end_col, int start_page, int end_page);
+int ssd1306_driver_display(uint8_t **, int, int, int, int);
 
 #endif
