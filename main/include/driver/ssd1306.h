@@ -71,20 +71,20 @@ struct ssd1306_handle_t {
 
 int ssd1306_driver_init(struct ssd1306_handle_t *);
 
-int ssd1306_driver_setup(void);
+int ssd1306_driver_setup(struct ssd1306_handle_t *);
 
-int ssd1306_driver_setdown(void);
+int ssd1306_driver_setdown(struct ssd1306_handle_t *);
 
-int ssd1306_driver_config(uint8_t *);
+int ssd1306_driver_config(struct ssd1306_handle_t *);
 
-int ssd1306_driver_display_on(void);
+int ssd1306_driver_display_on(struct ssd1306_handle_t *);
 
-int ssd1306_driver_display_off(void);
+int ssd1306_driver_display_off(struct ssd1306_handle_t *);
 
-int ssd1306_driver_sleep(void);
+int ssd1306_driver_sleep(struct ssd1306_handle_t *);
 
-int ssd1306_driver_set_contrast(uint8_t);
+int ssd1306_driver_set_contrast(struct ssd1306_handle_t *);
 
-int ssd1306_driver_display(uint8_t **, int, int, int, int);
+int ssd1306_driver_display(struct ssd1306_handle_t *);
 
 #endif

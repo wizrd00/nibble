@@ -1,0 +1,44 @@
+#include "port/esp8266/i2c.h"
+
+int port_i2c_init(void)
+{
+	i2c_config_t conf = {
+		.mode = I2C_MODE_MASTER,
+		.sda_io_num = NIBBLE_PIN_I2C_SDA,
+		.sda_pullup_en = GPIO_PULLUP_ENABLE,
+		.scl_io_num = NIBBLE_PIN_I2C_SCL,
+		.scl_pullup_en = GPIO_PULLUP_ENABLE,
+		.clk_stretch_tick = 300
+	};
+	if (i2c_driver_install(I2C_NUM_0, I2C_MODE_MASTER) != ESP_OK)
+		return 1;
+	if (i2c_param_config(I2C_NUM_0, &conf) != ESP_OK)
+		return 2;
+	return 0;
+}
+
+int port_i2c_deinit(void)
+{
+	if (i2c_driver_delete(I2C_NUM_0) != ESP_OK)
+		return 1;
+	return 0;
+}
+
+int port_i2c_read(uint8_t addr_rw, uint8_t *data, size_t len)
+{
+	return 1;
+}
+
+int port_i2c_write(uint8_t addr_rw, uint8_t *data, size_t len)
+{
+	i2c_cmd_handle_t link = i2c_cmd_link_create();
+	i2c_master_start(link);
+	i2c_master_write_byte(link, addr, true);
+	i2c_master_write(link, data, len, true);
+	i2c_master_stop(link);
+	esp_err_t ret = i2c_master_cmd_begin(I2C_NUM_0, link, I2C_TIMEOUT);
+	if (ret != ESP_OK)
+		return ret;
+	i2c_cmd_link_delete(link);
+	return 0;
+}
