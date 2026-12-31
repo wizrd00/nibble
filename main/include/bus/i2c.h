@@ -2,7 +2,6 @@
 #define NIBBLE_I2CMAN_H
 
 #include "types.h"
-#include "driver/i2c.h"
 
 #define I2CMAN_SEND I2C_MASTER_WRITE
 #define I2CMAN_RECV I2C_MASTER_READ
@@ -20,7 +19,7 @@ status_t i2cman_setup(i2cman_conf_t *conf);
 
 status_t i2cman_setdown(void);
 
-status_t i2cman_send(int8_t addr, void *data, size_t data_len, bool ack_check, TickType_t timeout);
+status_t i2cman_send(int8_t addr, void *data, size_t data_len, TickType_t timeout);
 
 status_t i2cman_recv(int8_t addr, void *data, size_t data_len, TickType_t timeout);
 

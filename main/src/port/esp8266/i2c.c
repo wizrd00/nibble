@@ -24,19 +24,19 @@ int port_i2c_deinit(void)
 	return 0;
 }
 
-int port_i2c_read(uint8_t addr_rw, uint8_t *data, size_t len)
+int port_i2c_read(uint8_t addr_rw, uint8_t *data, size_t len, TickType_t)
 {
 	return 1;
 }
 
-int port_i2c_write(uint8_t addr_rw, uint8_t *data, size_t len)
+int port_i2c_write(uint8_t addr_rw, uint8_t *data, size_t len, TickType_t wait)
 {
 	i2c_cmd_handle_t link = i2c_cmd_link_create();
 	i2c_master_start(link);
 	i2c_master_write_byte(link, addr, true);
 	i2c_master_write(link, data, len, true);
 	i2c_master_stop(link);
-	esp_err_t ret = i2c_master_cmd_begin(I2C_NUM_0, link, I2C_TIMEOUT);
+	esp_err_t ret = i2c_master_cmd_begin(I2C_NUM_0, link, wait);
 	if (ret != ESP_OK)
 		return ret;
 	i2c_cmd_link_delete(link);
