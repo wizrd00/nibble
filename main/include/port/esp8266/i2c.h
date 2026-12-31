@@ -6,10 +6,10 @@
 #include <stdbool.h>
 
 #include <freertos/FreeRTOS.h>
+#include <driver/gpio.h>
 #include <driver/i2c.h>
-#include "pins.h"
 
-int port_i2c_init(void);
+int port_i2c_init(int, int);
 
 int port_i2c_deinit(void);
 

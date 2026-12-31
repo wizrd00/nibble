@@ -1,12 +1,12 @@
 #include "port/esp8266/i2c.h"
 
-int port_i2c_init(void)
+int port_i2c_init(int sda_pin, int scl_pin)
 {
 	i2c_config_t conf = {
 		.mode = I2C_MODE_MASTER,
-		.sda_io_num = NIBBLE_PIN_I2C_SDA,
+		.sda_io_num = sda_pin,
 		.sda_pullup_en = GPIO_PULLUP_ENABLE,
-		.scl_io_num = NIBBLE_PIN_I2C_SCL,
+		.scl_io_num = scl_pin,
 		.scl_pullup_en = GPIO_PULLUP_ENABLE,
 		.clk_stretch_tick = 300
 	};
@@ -37,8 +37,16 @@ int port_i2c_write(uint8_t addr_rw, uint8_t *data, size_t len, TickType_t wait)
 	i2c_master_write(link, data, len, true);
 	i2c_master_stop(link);
 	esp_err_t ret = i2c_master_cmd_begin(I2C_NUM_0, link, wait);
-	if (ret != ESP_OK)
-		return ret;
 	i2c_cmd_link_delete(link);
+	switch (ret) {
+	case ESP_OK :
+		break;
+	case ESP_FAIL :
+		return 1;
+	case ESP_ERR_TIMEOUT :
+		return 2;
+	default :
+		return 3;
+	}
 	return 0;
 }

@@ -1,26 +1,22 @@
-#ifndef NIBBLE_I2CMAN_H
-#define NIBBLE_I2CMAN_H
+#ifndef NIBBLE_BUS_I2C_H
+#define NIBBLE_BUS_I2C_H
 
 #include "types.h"
 
-#define I2CMAN_SEND I2C_MASTER_WRITE
-#define I2CMAN_RECV I2C_MASTER_READ
-#define I2CMAN_PORT I2C_NUM_0
-#define I2CMAN_MODE I2C_MODE_MASTER
-#define I2CMAN_ACKV I2C_MASTER_LAST_NACK
+#define BUS_I2C_TIMEOUT pdMS_TO_TICKS(200)
 
-typedef struct {
-	gpio_num_t sda_gpio_num;
-	gpio_num_t scl_gpio_num;
-	uint32_t clock_tick;
-} i2cman_conf_t;
+struct i2c_handle_t {
+	bool inited;
+	int (*i2c_init)(int, int),
+	int (*i2c_deinit)(void),
+	int (*i2c_read)(uint8_t, uint8_t *, size_t, TickType_t),
+	int (*i2c_write)(uint8_t, uint8_t *, size_t, TickType_t)
+};
 
-status_t i2cman_setup(i2cman_conf_t *conf);
+int bus_i2c_init(struct i2c_handle_t *);
 
-status_t i2cman_setdown(void);
+int bus_i2c_deinit(struct i2c_handle_t *);
 
-status_t i2cman_send(int8_t addr, void *data, size_t data_len, TickType_t timeout);
-
-status_t i2cman_recv(int8_t addr, void *data, size_t data_len, TickType_t timeout);
+int bus_i2c_write(struct i2c_handle_t *, uint8_t, uint8_t *, size_t);
 
 #endif
